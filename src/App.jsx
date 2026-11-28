@@ -44,6 +44,14 @@ export default function App() {
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
+  // Retrigger page 1 reveal animation once preloader finishes
+  useEffect(() => {
+    if (ready) {
+      flip.triggerReveal?.();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
+
   // Build Table of Contents entries from config or pages list
   const tocEntries = useMemo(() => {
     if (Array.isArray(catalogue.contents) && catalogue.contents.length > 0) {
