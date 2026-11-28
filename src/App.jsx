@@ -15,6 +15,10 @@ import {
   IconZoomIn,
   IconZoomOut,
   IconShare,
+  IconVolumeOn,
+  IconVolumeOff,
+  IconFullscreen,
+  IconExitFullscreen,
 } from './components/icons';
 
 const ZOOM_MIN = 0.75;
@@ -27,6 +31,9 @@ export default function App() {
   const [tocOpen, setTocOpen] = useState(false);
   const [thumbsOpen, setThumbsOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const [bgmOn, setBgmOn] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const bgmRef = useRef(null);
   const [autoplay, setAutoplay] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [focusGroup, setFocusGroup] = useState(null);
@@ -43,6 +50,48 @@ export default function App() {
   }, []);
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  useEffect(() => {
+    const audio = new Audio('/bgm.mp3');
+    audio.loop = true;
+    audio.volume = 0.35;
+    bgmRef.current = audio;
+    return () => {
+      audio.pause();
+      bgmRef.current = null;
+    };
+  }, []);
+
+  const toggleBgm = useCallback(() => {
+    const audio = bgmRef.current;
+    if (!audio) return;
+    if (bgmOn) {
+      audio.pause();
+      setBgmOn(false);
+    } else {
+      audio
+        .play()
+        .then(() => setBgmOn(true))
+        .catch(() => {
+          setBgmOn(false);
+          showToast('Add public/bgm.mp3 for background music');
+        });
+    }
+  }, [bgmOn, showToast]);
+
+  const toggleFullscreen = useCallback(() => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }, []);
 
   // Build Table of Contents entries from config or pages list
   const tocEntries = useMemo(() => {
@@ -278,6 +327,28 @@ export default function App() {
           </button>
 
           <div className="tool-divider" aria-hidden="true" />
+
+          <button
+            type="button"
+            className="tool"
+            onClick={toggleBgm}
+            aria-pressed={bgmOn}
+            title={bgmOn ? 'Mute background music' : 'Play background music'}
+          >
+            {bgmOn ? <IconVolumeOn /> : <IconVolumeOff />}
+            <span className="tool__label">BGM</span>
+          </button>
+
+          <button
+            type="button"
+            className="tool"
+            onClick={toggleFullscreen}
+            aria-pressed={isFullscreen}
+            title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+          >
+            {isFullscreen ? <IconExitFullscreen /> : <IconFullscreen />}
+            <span className="tool__label">{isFullscreen ? 'Exit' : 'Fullscreen'}</span>
+          </button>
 
           <button
             type="button"
