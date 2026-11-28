@@ -18,6 +18,7 @@ export default function Flipbook({
   const [pageSize, setPageSize] = useState({ w: 420, h: 593 });
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [turningPage, setTurningPage] = useState(null);
+  const [popupOpen, setPopupOpen] = useState(false);
   const dragRef = useRef(null);
   const cornerClickRef = useRef(null);
   const isTurnInitRef = useRef(false);
@@ -396,7 +397,7 @@ export default function Flipbook({
                   background: '#f7fafd',
                   overflow: 'hidden',
                   position: 'relative',
-                }}
+                }}  
               >
                 <SvgPage
                   src={p.src}
@@ -404,6 +405,8 @@ export default function Flipbook({
                   reveal={currentPages.includes(idx)}
                   pendingReveal={!currentPages.includes(idx)}
                   revealTrigger={revealCount}
+                  onNavigatePage={(pageIndex) => flip.goToPage(pageIndex)}
+                  onOpenPopup={() => setPopupOpen(true)}
                   style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}
                 />
               </div>
@@ -423,6 +426,62 @@ export default function Flipbook({
           <IconArrowRight width={22} height={22} />
         </button>
       </div>
+
+      {popupOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="3D Model Coming Soon"
+          onClick={() => setPopupOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1000,
+            background: 'rgba(8, 33, 58, 0.55)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 16,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#ffffff',
+              borderRadius: 14,
+              padding: '28px 32px',
+              maxWidth: 380,
+              width: '100%',
+              textAlign: 'center',
+              boxShadow: '0 20px 50px rgba(8, 33, 58, 0.28)',
+            }}
+          >
+            <h3 style={{ margin: '0 0 10px', fontSize: 20, color: '#08213a' }}>
+              3D Model Coming Soon
+            </h3>
+            <p style={{ margin: '0 0 22px', fontSize: 14, color: '#475569', lineHeight: 1.5 }}>
+              Interactive 3D view for Lube Containers is currently under development and will be available soon.
+            </p>
+            <button
+              type="button"
+              onClick={() => setPopupOpen(false)}
+              style={{
+                background: '#1565c0',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: 8,
+                padding: '9px 22px',
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

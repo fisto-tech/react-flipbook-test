@@ -92,7 +92,27 @@ function sanitize(svgEl) {
  *     - `.reveal-text`   for standalone <text> headings / paragraphs / labels
  *     - `.reveal-button` for buttons / CTA pills / badges / standalone accents
  */
+const PAGE_LINK_MAP = {
+  'page-1': 0, // page 1
+  'page-2': 3, // page 4
+  'page-3': 5, // page 6
+};
+
 function tagInteractiveAndReveal(svgEl) {
+  // 0. Tag page navigation links (page-1 -> 1, page-2 -> 4, page-3 -> 6)
+  //    and popup trigger (page-4 -> 3D model coming soon).
+  //    General IDs like image123, group, path, stroke, etc. are ignored.
+  svgEl.querySelectorAll('[data-group-id]').forEach((el) => {
+    const key = (el.dataset.groupId || '').toLowerCase();
+    if (key in PAGE_LINK_MAP) {
+      el.classList.add('svg-page-link');
+      el.dataset.goToPage = String(PAGE_LINK_MAP[key]);
+    } else if (key === 'page-4') {
+      el.classList.add('svg-page-link');
+      el.dataset.popup = '3d-coming-soon';
+    }
+  });
+
   // 1. Tag all <image> elements (and any element with data-role="image" / data-image="true")
   //    plus <rect>/<path>/etc. filled with a <pattern> containing an <image>
   const imageTargets = new Set(
@@ -186,8 +206,8 @@ function prepare(svgEl) {
     svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
   }
 
-  tagInteractiveAndReveal(svgEl);
   uniquifyIds(svgEl);
+  tagInteractiveAndReveal(svgEl);
 
   svgEl.removeAttribute('width');
   svgEl.removeAttribute('height');
