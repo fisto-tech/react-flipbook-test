@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130" data-page="3">
+<defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071c30" stop-opacity="1"/><stop offset="1" stop-color="#0b3358" stop-opacity="1"/></linearGradient></defs>
+
+<rect x="0" y="0" width="800" height="1130" rx="0" fill="url(#abg)" opacity="1"/>
+<g id="ab" data-hotspot="false">
+  <text x="84" y="150" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#7cc0f5" text-anchor="start" letter-spacing="6" opacity="1">01 — ABOUT</text>
+  <text x="84" y="260" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="400" fill="#f2f8fd" text-anchor="start" letter-spacing="0" opacity="1">Designed for the</text>
+  <text x="84" y="322" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="400" fill="#f2f8fd" text-anchor="start" letter-spacing="0" opacity="1">way light moves.</text>
+  <text x="84" y="396" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#a9c6de" text-anchor="start" letter-spacing="0" opacity="1">Every piece in the Azure Series begins as a study of reflection —</text>
+  <text x="84" y="426" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#a9c6de" text-anchor="start" letter-spacing="0" opacity="1">a marble surface, a brushed edge, a shadow that softens as the</text>
+  <text x="84" y="456" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#a9c6de" text-anchor="start" letter-spacing="0" opacity="1">afternoon turns. We build slowly, and only in small numbers.</text>
+  <line x1="84" y1="522" x2="716" y2="522" stroke="#7cc0f5" stroke-width="1" opacity="0.28"/>
+</g>
+<g id="feature-panel">
+  <rect x="84" y="556" width="632" height="238" rx="14" fill="#0e3f6b" stroke="#235e94" stroke-width="1" opacity="1"/>
+  <image id="img-about-rings" data-role="image" x="104" y="576" width="340" height="198" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20340%20198%22%3E%0A%20%20%20%20%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22340%22%20height%3D%22198%22%20rx%3D%2212%22%20fill%3D%22%230b3155%22%20opacity%3D%221%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22106%22%20cy%3D%2299%22%20r%3D%2268%22%20fill%3D%22none%22%20stroke%3D%22%23bfe0fb%22%20stroke-width%3D%221.2%22%20opacity%3D%220.65%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22170%22%20cy%3D%2299%22%20r%3D%2268%22%20fill%3D%22none%22%20stroke%3D%22%237cc0f5%22%20stroke-width%3D%221.2%22%20opacity%3D%220.65%22%2F%3E%0A%20%20%20%20%3Ccircle%20cx%3D%22234%22%20cy%3D%2299%22%20r%3D%2268%22%20fill%3D%22none%22%20stroke%3D%22%23eaf3fc%22%20stroke-width%3D%221.2%22%20opacity%3D%220.4%22%2F%3E%0A%20%20%3C%2Fsvg%3E" preserveAspectRatio="xMidYMid meet"/>
+  <text x="470" y="660" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" fill="#eaf3fc" text-anchor="start" letter-spacing="0" opacity="1">“A quiet object</text>
+  <text x="470" y="688" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="400" fill="#eaf3fc" text-anchor="start" letter-spacing="0" opacity="1">stays with you.”</text>
+</g>
+<g id="stats" data-hotspot="false"><g id="stat-1">
+      <rect x="70" y="824" width="180" height="98" rx="12" fill="#0c2c4c" stroke="#1d4d7a" stroke-width="1" opacity="1"/>
+      <text x="92" y="876" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#eaf3fc" text-anchor="start" letter-spacing="0" opacity="1">12</text>
+      <text x="92" y="904" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#7cc0f5" text-anchor="start" letter-spacing="3" opacity="1">MATERIALS</text>
+    </g><g id="stat-2">
+      <rect x="286" y="824" width="180" height="98" rx="12" fill="#0c2c4c" stroke="#1d4d7a" stroke-width="1" opacity="1"/>
+      <text x="308" y="876" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#eaf3fc" text-anchor="start" letter-spacing="0" opacity="1">48</text>
+      <text x="308" y="904" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#7cc0f5" text-anchor="start" letter-spacing="3" opacity="1">FINISHES</text>
+    </g><g id="stat-3">
+      <rect x="502" y="824" width="180" height="98" rx="12" fill="#0c2c4c" stroke="#1d4d7a" stroke-width="1" opacity="1"/>
+      <text x="524" y="876" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#eaf3fc" text-anchor="start" letter-spacing="0" opacity="1">03</text>
+      <text x="524" y="904" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#7cc0f5" text-anchor="start" letter-spacing="3" opacity="1">COLLECTIONS</text>
+    </g></g>
+<g id="btn-about-studio" data-role="button">
+    <rect x="84" y="962" width="238" height="44" rx="22" fill="#1565c0" stroke="#7cc0f5" stroke-width="1.2" opacity="1"/>
+    <text x="203" y="988.5" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2.5" opacity="1">STUDIO NOTES  →</text>
+  </g>
+<text x="716" y="1090" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#7c9cb8" text-anchor="end" letter-spacing="2" opacity="1">03</text>
+</svg>
