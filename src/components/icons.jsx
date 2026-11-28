@@ -31,6 +31,22 @@ export const IconZoomOut = (p) => (
   <svg {...base} {...p}><circle cx="11" cy="11" r="6.5" /><path d="M8.5 11h5M16 16l4 4" /></svg>
 );
 
+export const IconVolumeOn = (p) => (
+  <svg {...base} {...p}><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /></svg>
+);
+
+export const IconVolumeOff = (p) => (
+  <svg {...base} {...p}><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="m16 9 5 6M21 9l-5 6" /></svg>
+);
+
+export const IconFullscreen = (p) => (
+  <svg {...base} {...p}><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+);
+
+export const IconExitFullscreen = (p) => (
+  <svg {...base} {...p}><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>
+);
+
 export const IconShare = (p) => (
   <svg {...base} {...p}><circle cx="17.5" cy="5.5" r="2.6" /><circle cx="6.5" cy="12" r="2.6" /><circle cx="17.5" cy="18.5" r="2.6" /><path d="M9 10.8l6-3.6M9 13.2l6 3.6" /></svg>
 );
