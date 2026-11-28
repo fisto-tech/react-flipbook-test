@@ -62,7 +62,33 @@ export default function App() {
     audio.loop = true;
     audio.volume = 0.35;
     bgmRef.current = audio;
+
+    let unlocked = false;
+    const tryPlay = () => {
+      audio
+        .play()
+        .then(() => {
+          unlocked = true;
+          setBgmOn(true);
+        })
+        .catch(() => {
+          setBgmOn(false);
+        });
+    };
+
+    tryPlay();
+
+    const onFirstGesture = () => {
+      if (!unlocked) tryPlay();
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
+    };
+    window.addEventListener('pointerdown', onFirstGesture, { once: true });
+    window.addEventListener('keydown', onFirstGesture, { once: true });
+
     return () => {
+      window.removeEventListener('pointerdown', onFirstGesture);
+      window.removeEventListener('keydown', onFirstGesture);
       audio.pause();
       bgmRef.current = null;
     };
