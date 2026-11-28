@@ -3,7 +3,7 @@ import $ from '../vendor/turn.js';
 import SvgPage from './SvgPage';
 import { IconArrowLeft, IconArrowRight } from './icons';
 
-const PAGE_RATIO = 800 / 1130; // width / height
+const PAGE_RATIO = 449 / 558; // width / height
 
 export default function Flipbook({
   pages,

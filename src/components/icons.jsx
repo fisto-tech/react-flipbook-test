@@ -71,6 +71,18 @@ export const IconGrid = (p) => (
   <svg {...base} {...p}><rect x="4" y="4" width="6.5" height="6.5" rx="1.4" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4" /></svg>
 );
 
+export const IconMusic = (p) => (
+  <svg {...base} {...p}><path d="M9 18V5l10-2v13" /><circle cx="6.5" cy="18" r="2.5" /><circle cx="16.5" cy="16" r="2.5" /></svg>
+);
+
+export const IconMaximize = (p) => (
+  <svg {...base} {...p}><path d="M8 4H5a1 1 0 0 0-1 1v3M16 4h3a1 1 0 0 1 1 1v3M8 20H5a1 1 0 0 1-1-1v-3M16 20h3a1 1 0 0 0 1-1v-3" /></svg>
+);
+
+export const IconMinimize = (p) => (
+  <svg {...base} {...p}><path d="M4 8h3a1 1 0 0 0 1-1V4M20 8h-3a1 1 0 0 1-1-1V4M4 16h3a1 1 0 0 1 1 1v3M20 16h-3a1 1 0 0 0-1 1v3" /></svg>
+);
+
 /* ---------------------------------------------------------- social marks */
 
 const brandBase = {

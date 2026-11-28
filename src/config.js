@@ -21,17 +21,10 @@ export const catalogue = {
 
   // Reading order = flip order.
   pages: [
-    { src: '/pages/page-01-cover.svg', title: 'Cover' },
-    { src: '/pages/page-02-contents.svg', title: 'Contents' },
-    { src: '/pages/page-03-about.svg', title: 'The Azure Series' },
-    { src: '/pages/page-1-sample-1.svg', title: 'Collection One' },
-    { src: '/pages/page-2-sample-1.svg', title: 'Collection Two' },
-    { src: '/pages/page-3-sample-1.svg', title: 'In Focus — Meridian' },
     { src: '/pages/page-4-smple.svg', title: 'Showcase 04' },
     { src: '/pages/page-5-smple.svg', title: 'Showcase 05' },
     { src: '/pages/page-6-smple.svg', title: 'Showcase 06' },
     { src: '/pages/page-7-smple.svg', title: 'Showcase 07' },
-    { src: '/pages/page-07-specs.svg', title: 'Specifications' },
     { src: '/pages/contactus-last.svg', title: 'Contact' },
   ],
 
