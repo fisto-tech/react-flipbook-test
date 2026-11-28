@@ -252,6 +252,7 @@ export function useFlipbook(totalPages, { duration = 860 } = {}) {
     anim,
     isAnimating,
     revealCount,
+    triggerReveal: useCallback(() => setRevealCount((c) => c + 1), []),
     duration,
     canPrev: turned > 0,
     canNext: turned < maxTurn,

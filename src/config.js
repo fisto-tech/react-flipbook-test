@@ -21,6 +21,9 @@ export const catalogue = {
 
   // Reading order = flip order.
   pages: [
+    { src: '/pages/home-1.svg', title: 'Cover' },
+    { src: '/pages/toc-1.svg', title: 'Contents' },
+    { src: '/pages/about-1.svg', title: 'About' },
     { src: '/pages/page-4-smple.svg', title: 'Showcase 04' },
     { src: '/pages/page-5-smple.svg', title: 'Showcase 05' },
     { src: '/pages/page-6-smple.svg', title: 'Showcase 06' },

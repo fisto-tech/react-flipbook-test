@@ -6,3 +6,5 @@ dist/
 .env.*
 tools/.svg-opt-cache.json
 
+
+svg-image/

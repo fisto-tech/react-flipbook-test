@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { catalogue } from './config';
 import { useFlipbook } from './lib/useFlipbook';
-import { loadSvg } from './lib/svgLoader';
+import { registerInlineSvg } from './lib/svgLoader';
 import Flipbook from './components/Flipbook';
 import ContentsModal from './components/ContentsModal';
 import ThumbnailsModal from './components/ThumbnailsModal';
@@ -14,9 +14,6 @@ import {
   IconPause,
   IconZoomIn,
   IconZoomOut,
-  IconMusic,
-  IconMaximize,
-  IconMinimize,
   IconShare,
 } from './components/icons';
 
@@ -35,11 +32,6 @@ export default function App() {
   const [focusGroup, setFocusGroup] = useState(null);
   const [toastMsg, setToastMsg] = useState(null);
   const [pageInput, setPageInput] = useState(null);
-  const [loadProgress, setLoadProgress] = useState(0);
-  const [ready, setReady] = useState(false);
-  const [bgmOn, setBgmOn] = useState(false);
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const bgmRef = useRef(null);
   const toastTimer = useRef(null);
 
   const flip = useFlipbook(pages.length, { duration: 860 });
@@ -51,103 +43,6 @@ export default function App() {
   }, []);
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
-
-  // Sync fullscreen state with browser
-  useEffect(() => {
-    const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
-    document.addEventListener('fullscreenchange', onFs);
-    return () => document.removeEventListener('fullscreenchange', onFs);
-  }, []);
-
-  // Ambient Web Audio BGM loop
-  useEffect(() => {
-    if (!bgmOn) {
-      if (bgmRef.current) {
-        clearInterval(bgmRef.current.timer);
-        bgmRef.current.ctx.close().catch(() => {});
-        bgmRef.current = null;
-      }
-      return;
-    }
-
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const master = ctx.createGain();
-    master.gain.value = 0.06;
-    master.connect(ctx.destination);
-
-    const chords = [
-      [261.63, 329.63, 392.0],
-      [220.0, 261.63, 329.63],
-      [174.61, 220.0, 261.63],
-      [196.0, 246.94, 293.66],
-    ];
-    let step = 0;
-
-    const playChord = () => {
-      const notes = chords[step % chords.length];
-      step += 1;
-      const now = ctx.currentTime;
-      notes.forEach((freq) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.exponentialRampToValueAtTime(0.35, now + 0.6);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
-        osc.connect(gain);
-        gain.connect(master);
-        osc.start(now);
-        osc.stop(now + 3.5);
-      });
-    };
-
-    playChord();
-    const timer = setInterval(playChord, 3400);
-    bgmRef.current = { ctx, timer };
-
-    return () => {
-      clearInterval(timer);
-      ctx.close().catch(() => {});
-      bgmRef.current = null;
-    };
-  }, [bgmOn]);
-
-  const toggleFullscreen = () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen?.().catch(() => {});
-    } else {
-      document.exitFullscreen?.().catch(() => {});
-    }
-  };
-
-  // Preload all SVG pages on initial load
-  useEffect(() => {
-    let cancelled = false;
-    let done = 0;
-    const total = pages.length || 1;
-
-    Promise.allSettled(
-      pages.map((p) =>
-        loadSvg(p.src).finally(() => {
-          if (cancelled) return;
-          done += 1;
-          setLoadProgress(Math.round((done / total) * 100));
-        })
-      )
-    ).then(() => {
-      if (!cancelled) {
-        setLoadProgress(100);
-        setTimeout(() => !cancelled && setReady(true), 220);
-      }
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [pages]);
 
   // Build Table of Contents entries from config or pages list
   const tocEntries = useMemo(() => {
@@ -288,27 +183,6 @@ export default function App() {
 
   return (
     <div className="app">
-      {!ready && (
-        <div className="preloader" role="status" aria-live="polite">
-          <div className="preloader__card">
-            <div className="preloader__icon">
-              <IconBook width={26} height={26} />
-            </div>
-            <div className="preloader__title">
-              {catalogue.issuer} — {catalogue.title}
-            </div>
-            <div className="preloader__bar">
-              <div
-                className="preloader__fill"
-                style={{ width: `${Math.max(8, loadProgress)}%` }}
-              />
-            </div>
-            <div className="preloader__meta">
-              Loading catalogue · {loadProgress}%
-            </div>
-          </div>
-        </div>
-      )}
       {/* External Top Bar & Controls (outside the flipbook, in the same window) */}
       <header className="topbar">
         <div className="brand">
@@ -404,34 +278,6 @@ export default function App() {
           </button>
 
           <div className="tool-divider" aria-hidden="true" />
-
-          <button
-            type="button"
-            className="tool"
-            aria-pressed={bgmOn}
-            onClick={() => {
-              setBgmOn((b) => {
-                const next = !b;
-                showToast(next ? 'Background music on' : 'Background music off');
-                return next;
-              });
-            }}
-            title={bgmOn ? 'Mute background music' : 'Play background music'}
-          >
-            <IconMusic />
-            <span className="tool__label">{bgmOn ? 'BGM On' : 'BGM'}</span>
-          </button>
-
-          <button
-            type="button"
-            className="tool"
-            aria-pressed={isFullscreen}
-            onClick={toggleFullscreen}
-            title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-          >
-            {isFullscreen ? <IconMinimize /> : <IconMaximize />}
-          </button>
 
           <button
             type="button"
